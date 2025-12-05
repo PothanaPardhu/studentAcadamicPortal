@@ -1,14 +1,20 @@
-# create virtual environment 
+# Steps to clone and run the project
+
+# Clone the project 
+git clone https://github.com/PothanaPardhu/studentAcadamicPortal.git
+
+
+# 1 create virtual environment 
 python -m venv venv
 
-# activate virtual environment 
+# 2 activate virtual environment 
 venv\Scripts\activate
 
-# install django
+# 3 install django
 pip install django
 
-# navigate to main folder
+# 4 navigate to main folder
 cd student_portal
 
-# run project
+# 5 run project
 python manage.py runserver
