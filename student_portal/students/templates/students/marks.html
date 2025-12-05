@@ -1,0 +1,43 @@
+{% extends "students/base.html" %}
+{% block title %}Marks — StudentApp{% endblock %}
+
+{% block content %}
+<section class="section grid-2">
+  <div>
+    <h2 class="section-title">Subject-wise Marks</h2>
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr><th>Subject</th><th>Attendance</th><th>Marks</th></tr>
+        </thead>
+        <tbody>
+          {% for s in subjects %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.att }}%</td>
+            <td>{{ s.marks }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card center">
+      <h3>Overall Attendance</h3>
+      <div class="big-percent">{{ overall_att }}%</div>
+      <p class="muted">Keep it above 75% to avoid warnings.</p>
+      <a class="btn-primary" href="{% url 'students:details' %}">Open Profile</a>
+    </div>
+
+    <div class="card">
+      <h4>Quick actions</h4>
+      <ul>
+        <li><a href="#">{% url 'students:register' %}Edit Profile</a></li>
+        <li><a href="{% url 'students:marks' %}">Download Marks</a></li>
+      </ul>
+    </div>
+  </aside>
+</section>
+{% endblock %}

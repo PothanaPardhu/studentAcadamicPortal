@@ -1,0 +1,22 @@
+{% extends "students/base.html" %}
+{% block title %}Login — StudentApp{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="card form-card" style="max-width:560px;">
+    <h2>Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+      <label>Username</label>
+      <input name="username" required />
+      <label>Password</label>
+      <input name="password" type="password" required />
+      <div class="form-actions">
+        <button class="btn-primary" type="submit">Login</button>
+        <a class="btn-ghost" href="{% url 'students:register' %}">Register</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

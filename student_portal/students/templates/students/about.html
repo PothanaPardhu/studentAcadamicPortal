@@ -1,0 +1,42 @@
+{% extends "students/base.html" %}
+{% block title %}About — StudentApp{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h2 class="section-title">About this portal</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>What is StudentApp?</h3>
+      <p>StudentApp is a lightweight student portal demonstration. It shows how to manage simple profile, attendance and marks data with a minimal interface.</p>
+      <ul class="dots">
+        <li>Simple authentication</li>
+        <li>Student profile</li>
+        <li>Marks and attendance overview</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Timeline</h3>
+      <div class="timeline">
+        <div class="titem"><strong>2024</strong><span>Project created</span></div>
+        <div class="titem"><strong>2025</strong><span>Added dashboard & marks views</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-row">
+    <div class="small-card">
+      <h4>Personal details</h4>
+      <p>Student name, contact, basic profile fields.</p>
+    </div>
+    <div class="small-card">
+      <h4>Academic details</h4>
+      <p>Roll number, registration no., branch.</p>
+    </div>
+    <div class="small-card">
+      <h4>Attendance</h4>
+      <p>Subject wise attendance and alerts for low %.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

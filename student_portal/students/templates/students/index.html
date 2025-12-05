@@ -1,0 +1,193 @@
+{% extends "students/base.html" %}
+{% load static %}
+{% block title %}Home — StudentApp{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero hero-rich">
+  <div class="hero-inner grid-2">
+    <div class="hero-copy">
+      <h1>Welcome to <span class="accent">StudentApp</span></h1>
+      <p class="lead">A beautiful, simple student portal — view attendance, check marks, update your profile, and stay informed. Built for speed and clarity.</p>
+
+      <div class="hero-ctas">
+        <a class="btn-primary" href="{% url 'students:login' %}">Login</a>
+        <a class="btn-ghost" href="{% url 'students:register' %}">Create Account</a>
+        <a class="btn-outline" href="{% url 'students:marks' %}">Explore Marks</a>
+      </div>
+
+      <ul class="hero-features">
+        <li>Secure login & personal dashboard</li>
+        <li>Easy view of subject-wise attendance</li>
+        <li>Downloadable marks & printable reports</li>
+      </ul>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <strong>1.2K</strong><span>Active Students</span>
+        </div>
+        <div class="trust-item">
+          <strong>99%</strong><span>Uptime</span>
+        </div>
+        <div class="trust-item">
+          <strong>3 yrs</strong><span>In development</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="card mock-device rich">
+        <img src="{% static 'students/img/hero-dashboard.jpg' %}" alt="Student dashboard preview" class="hero-img">
+        <div class="mock-overlay">
+          <div class="small-stat"><strong>75%</strong><span>Attendance</span></div>
+          <div class="small-stat"><strong>81</strong><span>Avg Marks</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <h2 class="section-title">What you can do</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <img src="{% static 'students/img/icon-attendance.svg' %}" alt="" class="feature-icon">
+      <h4>Track Attendance</h4>
+      <p>View subject-wise attendance and trends. Get alerts when you dip below safe threshold.</p>
+      <a class="quick-link" href="{% url 'students:marks' %}">View Attendance →</a>
+    </div>
+
+    <div class="feature-card">
+      <img src="{% static 'students/img/icon-marks.svg' %}" alt="" class="feature-icon">
+      <h4>Marks & Reports</h4>
+      <p>Check marks for tests and exams, and download printable reports for submissions.</p>
+      <a class="quick-link" href="{% url 'students:marks' %}">View Marks →</a>
+    </div>
+
+    <div class="feature-card">
+      <img src="{% static 'students/img/icon-profile.svg' %}" alt="" class="feature-icon">
+      <h4>Profile Management</h4>
+      <p>Update your contact, branch, or registration details securely from your dashboard.</p>
+      <a class="quick-link" href="{% url 'students:details' %}">Open Profile →</a>
+    </div>
+
+    <div class="feature-card">
+      <img src="{% static 'students/img/icon-calendar.svg' %}" alt="" class="feature-icon">
+      <h4>Timetable & Events</h4>
+      <p>See upcoming classes, holidays and announcements — always in one place.</p>
+      <a class="quick-link" href="{% url 'students:about' %}">See Calendar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / HIGHLIGHTS -->
+<section class="section">
+  <h2 class="section-title">Highlights</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="{% static 'students/img/campus-1.jpg' %}" alt="Campus image 1">
+      <div class="g-caption"><strong>Campus Events</strong><p>Hackathons, tech meets and workshops.</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="{% static 'students/img/campus-2.jpg' %}" alt="Campus image 2">
+      <div class="g-caption"><strong>Student Clubs</strong><p>Active coding & robotics groups.</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="{% static 'students/img/campus-3.jpg' %}" alt="Campus image 3">
+      <div class="g-caption"><strong>Library</strong><p>Quiet study space and digital journals.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (slider) -->
+<section class="section">
+  <h2 class="section-title">What students say</h2>
+  <div class="testimonials card">
+    <div id="testiWrap" class="testi-wrap">
+      <div class="testi-item active">
+        <p class="quote">"StudentApp made checking attendance and marks easier than ever. Love the clean UI!"</p>
+        <div class="who">— Priya, CSE</div>
+      </div>
+      <div class="testi-item">
+        <p class="quote">"I used the portal to download my marks report for college verification. Smooth & fast."</p>
+        <div class="who">— Ahmed, ECE</div>
+      </div>
+      <div class="testi-item">
+        <p class="quote">"Helpful reminders for low attendance saved me from missing a warning."</p>
+        <div class="who">— Srishti, MECH</div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button id="prevT">◀</button>
+      <button id="nextT">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & FAQ -->
+<section class="section grid-2">
+  <div>
+    <h2 class="section-title">Latest Announcements</h2>
+    <div class="card">
+      <article class="news-item">
+        <h4>Semester exams schedule released</h4>
+        <p class="muted">Published on 2025-11-30 — Check marks & schedule in the portal.</p>
+      </article>
+
+      <article class="news-item">
+        <h4>Maintenance on 2025-12-10</h4>
+        <p class="muted">Portal will be read-only for 2 hours during backups.</p>
+      </article>
+    </div>
+  </div>
+
+  <aside>
+    <h2 class="section-title">FAQ</h2>
+    <div class="card">
+      <details open>
+        <summary>How do I update my profile?</summary>
+        <p>Login → Details → Edit Profile. Save changes; they update immediately.</p>
+      </details>
+
+      <details>
+        <summary>How is attendance calculated?</summary>
+        <p>Attendance is percentage of attended lectures over total lectures for that subject.</p>
+      </details>
+
+      <details>
+        <summary>Can I download marks?</summary>
+        <p>Yes — open Marks page and use the Download button (PDF/CSV).</p>
+      </details>
+    </div>
+  </aside>
+</section>
+
+<!-- CTA FOOTER -->
+<section class="section cta-hero">
+  <div class="card center">
+    <h3>Get started with StudentApp</h3>
+    <p class="muted">Create your account and explore your dashboard.</p>
+    <div style="margin-top:12px;">
+      <a class="btn-primary" href="{% url 'students:register' %}">Create account</a>
+      <a class="btn-ghost" href="{% url 'students:login' %}">Login</a>
+    </div>
+  </div>
+</section>
+
+<!-- small JS for testimonials slider -->
+<script>
+(function(){
+  let idx = 0;
+  const items = document.querySelectorAll('#testiWrap .testi-item');
+  const show = n => {
+    items.forEach((it,i)=> it.classList.toggle('active', i===n));
+  };
+  document.getElementById('prevT').addEventListener('click', ()=> { idx = (idx-1+items.length)%items.length; show(idx); });
+  document.getElementById('nextT').addEventListener('click', ()=> { idx = (idx+1)%items.length; show(idx); });
+  // auto rotate
+  setInterval(()=> { idx = (idx+1)%items.length; show(idx); }, 6000);
+})();
+</script>
+
+{% endblock %}

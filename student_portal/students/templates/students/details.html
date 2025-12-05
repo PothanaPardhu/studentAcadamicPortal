@@ -1,0 +1,52 @@
+{% extends "students/base.html" %}
+{% block title %}Details — StudentApp{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="grid-2">
+    <div class="card profile-card">
+      <div class="avatar-lg">
+        {% if profile.user.first_name %}
+          {{ profile.user.first_name|first }}
+        {% else %}
+          {{ profile.user.username|first }}
+        {% endif %}
+      </div>
+      <h3>{{ profile.user.get_full_name|default:profile.user.username }}</h3>
+      <p class="muted">Student</p>
+
+      <div class="profile-info">
+        <div><strong>Reg No:</strong> {{ profile.reg_no|default:"Not set" }}</div>
+        <div><strong>Roll No:</strong> {{ profile.roll_no|default:"Not set" }}</div>
+        <div><strong>Branch:</strong> {{ profile.branch|default:"Not set" }}</div>
+      </div>
+
+      <div class="mt-12">
+        <a class="btn-primary" href="{% url 'students:dashboard' %}">Open Dashboard</a>
+        <a class="btn-ghost" href="{% url 'students:marks' %}">View Marks</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Welcome back, {% if profile.user.first_name %}{{ profile.user.first_name }}{% else %}{{ profile.user.username }}{% endif %}</h3>
+        <p class="muted">Use the quick actions to navigate to attendance, marks or edit details.</p>
+
+        <div class="quick-grid">
+          {% for q in quick_links %}
+            <a class="quick-card" href="{{ q.url }}">{{ q.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h4>Recent activity</h4>
+        <ul class="muted">
+          <li>Marks for Mathematics uploaded</li>
+          <li>Attendance updated for Programming</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

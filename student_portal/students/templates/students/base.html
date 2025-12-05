@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}Student Portal{% endblock %}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'students:index' %}">
+        <span class="logo-mark">S</span><span class="brand-text">StudentApp</span>
+      </a>
+
+      <nav class="nav">
+        <a href="{% url 'students:index' %}">Home</a>
+        <a href="{% url 'students:about' %}">About</a>
+        <a href="{% url 'students:marks' %}">Marks</a>
+        <a href="{% url 'students:details' %}">Details</a>
+        {% if user.is_authenticated %}
+          <a class="ghost" href="{% url 'students:logout' %}">Logout</a>
+        {% else %}
+          <a class="btn-primary" href="{% url 'students:login' %}">Login</a>
+        {% endif %}
+      </nav>
+
+      <button id="mobileToggle" class="mobile-toggle">☰</button>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="{% url 'students:index' %}">Home</a>
+    <a href="{% url 'students:about' %}">About</a>
+    <a href="{% url 'students:marks' %}">Marks</a>
+    <a href="{% url 'students:details' %}">Details</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'students:logout' %}">Logout</a>
+    {% else %}
+      <a href="{% url 'students:login' %}">Login</a>
+    {% endif %}
+  </div>
+
+  <main class="container main-content">
+    {% if messages %}
+      <div class="messages">
+        {% for m in messages %}
+          <div class="msg {{ m.tags }}">{{ m }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; {{ now.year }} StudentApp — Built with ❤️</p>
+    </div>
+  </footer>
+
+<script>
+document.getElementById('mobileToggle')?.addEventListener('click', function(){
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+});
+</script>
+</body>
+</html>
